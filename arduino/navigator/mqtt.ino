@@ -200,7 +200,7 @@ void publishCurrentLocation() {
   lastLocationPublishMs = now;
 
   char payload[40];
-  snprintf(payload, sizeof(payload), "LOC%.6f,%.6f", currentLon, currentLat);
+  snprintf(payload, sizeof(payload), "LOC%.12f,%.12f", currentLon, currentLat);
   if (mqttClient.publish(MQTT_OUT_TOPIC, payload)) {
     hasPublishedLocation = true;
     Serial.print("MQTT: ");
