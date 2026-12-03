@@ -277,7 +277,7 @@ class GeoQuest:
         user_time = format_duration(t)
         project_time = format_duration(t0)
         user_distance = f"{user_distance_m / 1000:.2f} km"
-        end_location = f"{final_location[0]:.5f}, {final_location[1]:.5f}"
+        end_location = f"{self.destination[0]:.5f}, {self.destination[1]:.5f}"
 
         self.finished = customtkinter.CTkLabel(
             self.app,
