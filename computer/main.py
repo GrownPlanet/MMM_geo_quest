@@ -41,6 +41,7 @@ class GeoQuest:
         self.project_route_points: list[Point] = []
         self.project_waypoints: list[Point] = []
         self.current_dest: Point = (0, 0)
+        self.last_location: Point = (0, 0)
         self.location_nodes: list[Point] = []
         self.last_location_recorded_at = 0.0
         self.game_start_time = 0
@@ -179,6 +180,7 @@ class GeoQuest:
             return
 
         print(f"Info: initial location: {initial_location}")
+        self.last_location = initial_location
         self.location_nodes.append(initial_location)
         self.last_location_recorded_at = time.monotonic()
 
@@ -217,18 +219,26 @@ class GeoQuest:
 
     def main_game_loop(self):
         current_location = self.mqtt.get_location()
+        now = time.monotonic()
+        location_recorded = False
+        if current_location is not None:
+            self.last_location = current_location
+            location_recorded = now - self.last_location_recorded_at >= 1
+            if location_recorded:
+                self.location_nodes.append(current_location)
+                self.last_location_recorded_at = now
+
+        elapsed = now - self.game_start_time
+        if elapsed >= 5 * self.route.duration:
+            self.finish_game(self.last_location, location_recorded, timed_out=True)
+            return
+
         if current_location is None:
             self.app.after(POLL_INTERVAL_MS, self.main_game_loop)
             return
 
         dist = haversine_distance(current_location, self.current_dest)
         print(f"Info: new location: {current_location}; dist: {dist}")
-
-        now = time.monotonic()
-        location_recorded = now - self.last_location_recorded_at >= 1
-        if location_recorded:
-            self.location_nodes.append(current_location)
-            self.last_location_recorded_at = now
 
         if dist < MIN_DIST_M:
             if len(self.route.points) == 0:
@@ -240,6 +250,14 @@ class GeoQuest:
         self.app.after(POLL_INTERVAL_MS, self.main_game_loop)
 
     def arrived(self, final_location: Point, location_recorded: bool):
+        self.finish_game(final_location, location_recorded)
+
+    def finish_game(
+        self,
+        final_location: Point,
+        location_recorded: bool,
+        timed_out: bool = False,
+    ):
         self.mqtt.send_last()
 
         if not location_recorded:
@@ -248,7 +266,9 @@ class GeoQuest:
         self.start_text.destroy()
         t = time.monotonic() - self.game_start_time
         t0 = self.route.duration
-        score = max(0, round(100 * (1 - (math.log10(t / t0) / math.log10(5)))))
+        score = 0 if timed_out else max(
+            0, round(100 * (1 - (math.log10(t / t0) / math.log10(5))))
+        )
         user_distance_m = sum(
             haversine_distance(self.location_nodes[index - 1], self.location_nodes[index])
             for index in range(1, len(self.location_nodes))
@@ -257,12 +277,13 @@ class GeoQuest:
         user_time = format_duration(t)
         project_time = format_duration(t0)
         user_distance = f"{user_distance_m / 1000:.2f} km"
+        end_location = f"{final_location[0]:.5f}, {final_location[1]:.5f}"
 
         self.finished = customtkinter.CTkLabel(
             self.app,
             text=(
-                "You did it! 🎉🎉\n\n"
-                f"Score: {score}/100"
+                ("Time's up!\n\n" if timed_out else "You did it! 🎉🎉\n\n")
+                + f"Score: {score}/100"
             ),
             font=("Arial", 18),
         )
@@ -271,7 +292,8 @@ class GeoQuest:
         self.result_details = customtkinter.CTkLabel(
             self.app,
             text=(
-                f"Your time: {user_time}    Project time: {project_time}\n"
+                f"End location: {end_location}\n"
+                f"Elapsed time: {user_time}    Project time: {project_time}\n"
                 f"Your distance: {user_distance}    Project distance: {project_distance}"
             ),
             font=("Arial", 14),
