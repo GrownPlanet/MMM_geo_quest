@@ -172,7 +172,7 @@ void updateDisplay() {
   display.println(" deg");
 
   // Pijl rechts-centraal
-  drawArrow(96, 36, relative, 22);
+  drawArrow(96, 36, relative + 90.0f, 22);
 
   // Klein kompas-hint
   display.setCursor(0, 56);
