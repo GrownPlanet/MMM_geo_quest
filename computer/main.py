@@ -193,6 +193,7 @@ class GeoQuest:
         self.route.points = calculate_points_with_difficulty(
             self.route.points, self.difficulty
         )
+        print(f"Debug: points:\n{self.route.points}")
         self.project_waypoints = [
             point_from_list(point) for point in self.route.points
         ]
