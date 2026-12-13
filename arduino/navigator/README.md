@@ -71,10 +71,19 @@ De broker is `public.mqttserver.eu` op poort `1883`.
 De Arduino publiceert `LOC` zodra er een GPS-fix en MQTT-verbinding zijn. De
 computer gebruikt de locatie om de route te starten en bepaalt aan de hand van
 latere locatieberichten wanneer het volgende tussenpunt nodig is. De navigator
-berekent zelf de richting naar ieder ontvangen `NEXT`-punt. Het OLED toont
-`TUSSENPUNT BEREIKT` gedurende 1,5 seconde binnen 7,5 meter van het huidige
-punt; daarna verschijnt de pijl opnieuw. De computer stuurt het volgende
-tussenpunt zodra de locatie binnen 15 meter valt.
+berekent zelf de richting naar ieder ontvangen `NEXT`-punt. De computer
+beschouwt een punt als bereikt zodra de afstand kleiner is dan 25 meter
+(`MIN_DIST_M` in `computer/config.py`) en stuurt dan het volgende tussenpunt.
+Het OLED toont daarnaast `TUSSENPUNT BEREIKT` gedurende 1,5 seconde binnen
+7,5 meter van het huidige punt; daarna verschijnt de pijl opnieuw.
+
+Tijdens het navigeren toont het OLED de afstand, relatieve richting, een pijl
+en de huidige kompasrichting. Dit voorbeeld gebruikt een realistische
+demonstratiewaarde: 240 meter afstand, 35 graden naar rechts en een
+kompasrichting van 120 graden. Tijdens gebruik worden deze waarden live
+bijgewerkt.
+
+![Voorbeeld van de OLED-navigatieweergave](../../media/oled-scherp.png)
 
 ## Configureren en uploaden
 

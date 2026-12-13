@@ -70,7 +70,7 @@ def get_route(origin: Point, destination: Point) -> Route:
         distance_str=f"Distance: {route['distance'] / 1000:.2f} km",
         duration_str=f"Duration: {route['duration'] / 60:.0f} minutes",
         duration=route['duration'],
-        points=route["geometry"]["coordinates"] + [[destination[0], destination[1]]],
+        points=route["geometry"]["coordinates"],
     )
 
 

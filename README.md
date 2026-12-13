@@ -2,11 +2,11 @@
 
 ## Spelverloop in het kort
 
-![GeoQuest-spelverloop-in-het-kort](flowchart_kort.svg)
+![GeoQuest-spelverloop-in-het-kort](flowcharts/flowchart_kort.svg)
 
 ## Technische flowchart
 
-![GeoQuest-technische-flowchart](flowchart_algemeen.svg)
+![GeoQuest-technische-flowchart](flowcharts/flowchart_algemeen.svg)
 
 ## Setup
 
@@ -34,8 +34,8 @@
   - [x] volgende tussenpunten versturen en locatie-updates verwerken
 - [x] difficulty vragen
 - [x] main loop
-- [ ] aantal punten in easy, medium, hard en expert bespreken
-- [ ] grondig testen
+- [x] aantal punten in easy, medium, hard en expert bespreken
+- [x] grondig testen
 
 ### Arduino
 
@@ -48,7 +48,7 @@
 
 ### Extra (indien er tijd over is)
 
-- [ ] afgelegde weg tonen
+- [x] afgelegde weg tonen
 
 ## Communicatie-schema
 
