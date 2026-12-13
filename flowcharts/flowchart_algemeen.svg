@@ -51,10 +51,6 @@
     <rect x="1190" y="110" width="240" height="48" rx="12" class="mqtt card"/>
     <text x="1310" y="140" class="legend dark-text" text-anchor="middle">(5) MQTT-broker</text>
   </g>
-  <rect x="75" y="180" width="42" height="22" rx="5" fill="none" stroke="#c96e70" stroke-width="4" stroke-dasharray="9 6"/>
-  <rect x="80" y="185" width="32" height="12" rx="3" fill="#c96e70"/>
-  <text x="132" y="197" class="small">Stippellijn rand = nog niet geïmplementeerd</text>
-
   <rect x="650" y="220" width="200" height="52" rx="26" class="pill"/>
   <text x="750" y="253" class="pill-text">START</text>
   <path d="M750 272 V300" class="line"/>
@@ -72,8 +68,7 @@
   <text x="750" y="640" class="node-title dark-text" text-anchor="middle">Huidige positie uitlezen</text>
   <path d="M750 680 V710" class="planned-line"/>
 
-  <rect x="470" y="710" width="560" height="160" class="planned-outline outline-red"/>
-  <rect x="475" y="715" width="550" height="150" class="card mqtt"/>
+  <rect x="470" y="710" width="560" height="160" class="card mqtt"/>
   <text x="750" y="751" class="node-title dark-text" text-anchor="middle">Huidige positie als startpunt</text>
   <text x="750" y="790" class="node-copy dark-text" text-anchor="middle">Arduino publiceert positie naar MQTT (4 → 5)</text>
   <text x="750" y="824" class="node-copy dark-text" text-anchor="middle">Computer haalt positie op van MQTT (5 → 2)</text>
@@ -84,8 +79,7 @@
   <text x="750" y="983" class="node-copy dark-text" text-anchor="middle">Tussenpunten ophalen + op moeilijkheid filteren</text>
   <path d="M750 1020 V1050" class="line"/>
 
-  <rect x="470" y="1050" width="560" height="160" class="planned-outline outline-red"/>
-  <rect x="475" y="1055" width="550" height="150" class="card mqtt"/>
+  <rect x="470" y="1050" width="560" height="160" class="card mqtt"/>
   <text x="750" y="1091" class="node-title dark-text" text-anchor="middle">Volgende tussenpunt versturen</text>
   <text x="750" y="1130" class="node-copy dark-text" text-anchor="middle">Computer publiceert tussenpunt naar MQTT (2 → 5)</text>
   <text x="750" y="1164" class="node-copy dark-text" text-anchor="middle">Arduino haalt tussenpunt op van MQTT (5 → 4)</text>
@@ -99,8 +93,7 @@
   <text x="750" y="1430" class="node-title" text-anchor="middle">Afstand + richtingspijl tonen op OLED</text>
   <path d="M750 1470 V1500" class="planned-line"/>
 
-  <rect x="470" y="1500" width="560" height="160" class="planned-outline outline-red"/>
-  <rect x="475" y="1505" width="550" height="150" class="card mqtt"/>
+  <rect x="470" y="1500" width="560" height="160" class="card mqtt"/>
   <text x="750" y="1541" class="node-title dark-text" text-anchor="middle">Huidige positie updaten</text>
   <text x="750" y="1580" class="node-copy dark-text" text-anchor="middle">Arduino publiceert positie naar MQTT (4 → 5)</text>
   <text x="750" y="1614" class="node-copy dark-text" text-anchor="middle">Computer haalt positie op van MQTT (5 → 2)</text>
@@ -130,8 +123,7 @@
 
   <text x="774" y="2024" class="edge-label">Ja</text>
   <path d="M750 2000 V2040" class="line"/>
-  <rect x="470" y="2040" width="560" height="120" class="planned-outline outline-blue"/>
-  <rect x="475" y="2045" width="550" height="110" class="card computer-ui"/>
+  <rect x="470" y="2040" width="560" height="120" class="card computer-ui"/>
   <text x="750" y="2110" class="node-title" text-anchor="middle">Quest voltooid: score + routekaart weergeven</text>
   <path d="M750 2160 V2200" class="line"/>
 
