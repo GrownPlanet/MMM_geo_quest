@@ -1,95 +1,54 @@
 # MMM GeoQuest
 
-## Spelverloop in het kort
+MMM GeoQuest is an interactive navigation game where players enter a word and a difficulty level. The Arduino-based navigator guides the player along intermediate points towards the final destination.
 
-![GeoQuest-spelverloop-in-het-kort](flowcharts/flowchart_kort.svg)
+## How to run
 
-## Technische flowchart
+1. Clone the repository:
+   ```bash
+   git clone git@github.ugent.be:tdhandsc/MMM_GeoQuest.git
+   ```
 
-![GeoQuest-technische-flowchart](flowcharts/flowchart_algemeen.svg)
+2. Initialize the submodules:
+   ```bash
+   git submodule update --init --recursive
+   ```
+   If this fails, clone [GPath](https://github.ugent.be/tdhandsc/gpath) separately into the repository.
 
-## Setup
+3. Upload the Arduino code:
+,  Build and upload the code in `arduino/navigator` (this can be done with [arduino IDE](https://www.arduino.cc/en/software/) or [arduino cli](https://docs.arduino.cc/arduino-cli/)).
 
-- zet de `MAPBOX_TOKEN` in `.env`
-- installeer `requirements.txt`: `pip install -r requirements.txt`
-- volg [de Arduino-navigator setup](arduino/navigator/README.md) voor de
-  boardondersteuning, libraries, ESP8266-bedrading en hotspotconfiguratie
+   Required Arduino libraries:
+   - `Arduino_BMI270_BMM150`
+   - `LiquidCrystal I2C`
+   - `Adafruit GFX Library`
+   - `Adafruit GPS Library`
+   - `Adafruit SSD1306`
+   - `PubSubClient`
+   - `WiFiEspAT`
 
-## Hoe uit te voeren
+4. **Start the pathfinding server:**
 
-- arduino: zet de gsm-hotspot aan en upload
-  `arduino/navigator/navigator.ino` vanuit [Arduino IDE](https://www.arduino.cc/en/software/)
-- python: run `python computer/main.py`
-- pathfinding server:
-  - clone en run [gpath](https://github.com/GrownPlanet/gpath), verdere instructies staan in de readme van dat project
+   Make sure [Go](https://go.dev/) is installed. Navigate to the `gpath` directory and run:
+   ```bash
+   go run ./cmd/server gent.osm.pbf
+   ```
 
-## TODO's
+5. **Run the main Python application:**
 
-### Computer
+   Optionally, create a virtual environment, then install the dependencies and start the application:
+   ```bash
+   pip install -r requirements.txt
+   python computer/main.py
+   ```
 
-- [x] korste pad genereren
-- [x] difficulty toepassen
-- [x] MQTT server communicatie
-  - [x] initiële GPS-locatie ontvangen
-  - [x] volgende tussenpunten versturen en locatie-updates verwerken
-- [x] difficulty vragen
-- [x] main loop
-- [x] aantal punten in easy, medium, hard en expert bespreken
-- [x] grondig testen
+## How to use
 
-### Arduino
+Enter a word and select a difficulty level on the start screen. The Arduino navigator will then guide you through the generated intermediate points towards the final destination.
 
-- [x] MQTT server communicatie via ESP8266 met AT-firmware
-  - [x] GPS-locatie publiceren
-  - [x] `NEXT`-tussenpunten en `LAST` ontvangen
-- [x] richting naar volgende punt
-- [x] aankomst tonen op het OLED (binnen 15 meter)
-- [x] richting aangeven op display
+## Contributions
 
-### Extra (indien er tijd over is)
-
-- [x] afgelegde weg tonen
-
-## Communicatie-schema
-
-De Arduino en computer communiceren via MQTT met broker `public.mqttserver.eu`
-op poort `1883`. De Arduino heeft hiervoor een ESP8266-module met AT-firmware
-nodig en verbindt via een gsm-hotspot. Zie
-[arduino/navigator/README.md](arduino/navigator/README.md) voor de hardware- en
-library-instellingen.
-
-De Arduino publiceert op `ugent/MMM/GeoQuest/arduino`:
-
-- `LOC<lon>,<lat>`: huidige GPS-locatie, maximaal eenmaal per seconde zolang
-  er een GPS-fix en MQTT-verbinding is
-
-De computer publiceert op `ugent/MMM/GeoQuest/computer`:
-
-- `NEXT<lon>,<lat>`: volgend tussenpunt (longitude eerst); de Arduino berekent
-  en toont de richting ernaartoe
-- `LAST`: de route is voltooid
-
-## Plan
-
-Kort stappenplan code:
-
-1. naam ingeven [x]
-2. hashen [x]
-3. omzetten naar locatie binnen Gent [x]
-4. route aanvragen [x]
-5. moeilijkheid selecteren [x]
-6. aantal kruispunten op basis van moeilijkheid [x]
-7. volgende punt wordt aan Arduino gegeven [x]
-8. richting bepalen en weergeven [x]
-   - door middel van gps en IMU [x]
-9. aankomst bepalen met GPS-locatie-updates -> naar stap 7 [x]
-10. aankomst bij het laatste punt tonen [x]
-
-## File structure
-
-- `snippets/`: snippets code die later nog handig kunnen zijn
-- `arduino/navigator`: de broncode voor op de arduino
-- `computer`: de broncode voor op de computer
-- `media`: afbeeldingen voor en over het projects
-- `.env`: environment variabelen
-- `.env.example`: voorbeeld environment variabelen
+- Fons: Implementation of the scoring system.
+- Siebe: Difficulty selection and calculation, route map generation, UI development and communication with the pathfinding service.
+- Pepijn: Development of the Arduino code and navigation system.
+- Timo: Development of GPath, the Go-based shortest-path generation service, and major parts of the main Python application.
