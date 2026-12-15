@@ -1,0 +1,3 @@
+[submodule "gpath"]
+	path = gpath
+	url = https://github.com/grownPlanet/gpath
