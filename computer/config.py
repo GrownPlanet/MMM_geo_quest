@@ -1,14 +1,16 @@
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 
-load_dotenv()
-MAPBOX_TOKEN = os.getenv("MAPBOX_TOKEN")
+# load_dotenv()
+# MAPBOX_TOKEN = os.getenv("MAPBOX_TOKEN")
 # Use the mapbox api
 # MAPBOX_DIRECTIONS_URL = "https://api.mapbox.com/directions/v5/mapbox/walking"
 # Or our own server
 MAPBOX_DIRECTIONS_URL = "http://localhost:8080/"
+MAPBOX_TOKEN = "" # no token needed for our server
+
 REQUEST_TIMEOUT_S = 10
 
 BASE_DIR = Path(__file__).resolve().parent
