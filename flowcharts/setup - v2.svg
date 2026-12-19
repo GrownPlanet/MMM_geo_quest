@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="925" viewBox="425 45 1270 925" role="img" aria-labelledby="title description">
+  <title id="title">GeoQuest - softwareframework</title>
+  <desc id="description">Overzicht van de softwarearchitectuur met Hoofdprogramma, GPath, de MQTT-broker en de Arduino Navigator.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#435466"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #243447; }
+      .title { font-size: 44px; font-weight: 700; }
+      .node-title { font-size: 31px; font-weight: 700; }
+      .node-copy { font-size: 25px; fill: #435466; }
+      .container-label { font-size: 27px; font-style: italic; fill: #435466; }
+      .edge-label { font-size: 24px; font-weight: 700; fill: #435466; }
+      .location-label { font-size: 21px; font-weight: 700; fill: #435466; }
+      .arrow { fill: none; stroke: #435466; stroke-width: 4; marker-end: url(#arrow); }
+      .container { fill: #f7f9fc; stroke: #8299b2; stroke-width: 3; }
+      .component { fill: #e4f0e2; stroke: #84a47f; stroke-width: 3; }
+      .broker { fill: #e8eff7; stroke: #8299b2; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <rect x="425" y="45" width="1270" height="925" fill="#ffffff"/>
+  <text x="1060" y="100" class="title" text-anchor="middle">GeoQuest - softwareframework</text>
+
+  <rect x="450" y="150" width="1220" height="420" rx="8" class="container"/>
+  <text x="485" y="205" class="container-label">Laptop</text>
+
+  <rect x="590" y="275" width="340" height="175" rx="18" class="component"/>
+  <text x="760" y="345" class="node-title" text-anchor="middle">Hoofdprogramma</text>
+  <text x="760" y="390" class="node-copy" text-anchor="middle">(Python)</text>
+
+  <rect x="1230" y="275" width="300" height="175" rx="18" class="component"/>
+  <text x="1380" y="345" class="node-title" text-anchor="middle">GPath</text>
+  <text x="1380" y="390" class="node-copy" text-anchor="middle">(Go)</text>
+
+  <text x="1080" y="335" class="edge-label" text-anchor="middle">Begin- en eindpunt</text>
+  <path d="M930 355 H1230" class="arrow"/>
+  <path d="M1230 395 H930" class="arrow"/>
+  <text x="1080" y="430" class="edge-label" text-anchor="middle">Kortste pad</text>
+
+  <path d="M745 625 V450" class="arrow"/>
+  <path d="M775 450 V625" class="arrow"/>
+  <text x="660" y="505" class="location-label" text-anchor="middle">
+    <tspan x="660">Huidige</tspan>
+    <tspan x="660" dy="25">locatie</tspan>
+  </text>
+  <text x="860" y="505" class="location-label" text-anchor="middle">
+    <tspan x="860">Volgend</tspan>
+    <tspan x="860" dy="25">tussenpunt</tspan>
+  </text>
+
+  <circle cx="760" cy="760" r="135" class="broker"/>
+  <text x="760" y="730" class="node-title" text-anchor="middle">MQTT</text>
+  <text x="760" y="770" class="node-title" text-anchor="middle">broker</text>
+  <text x="760" y="810" class="node-copy" text-anchor="middle">(extern)</text>
+
+  <rect x="1150" y="625" width="520" height="325" rx="8" class="container"/>
+  <text x="1185" y="680" class="container-label">Arduino</text>
+  <rect x="1230" y="725" width="390" height="145" rx="18" class="component"/>
+  <text x="1425" y="785" class="node-title" text-anchor="middle">Navigator</text>
+  <text x="1425" y="830" class="node-copy" text-anchor="middle">(C++)</text>
+
+  <text x="1055" y="720" class="location-label" text-anchor="middle">Huidige locatie</text>
+  <path d="M1230 745 H895" class="arrow"/>
+  <path d="M895 775 H1230" class="arrow"/>
+  <text x="1055" y="815" class="location-label" text-anchor="middle">Volgend tussenpunt</text>
+</svg>
